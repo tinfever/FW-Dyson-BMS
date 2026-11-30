@@ -234,7 +234,7 @@ void init(void){
     if (Read32BitUintVariableFromEEPROM(0x00) != 0x54696E66 || // "Tinf"
         Read32BitUintVariableFromEEPROM(0x16) !=
             ((uint32_t)0x76 << 24 | (uint32_t)EEPROM_FIRMWARE_VERSION_MAJOR_ASCII << 16 |
-             (uint32_t)0x2E << 8 | EEPROM_FIRMWARE_VERSION_MINOR_ASCII)){ // "v3.8"
+             (uint32_t)0x2E << 8 | EEPROM_FIRMWARE_VERSION_MINOR_ASCII)){ // "v3.9"
         eeprom_header_error = true;
         state = ERROR;
         return;
@@ -835,7 +835,8 @@ void error(void){
                 past_error_reason = (error_reason_t){0};    //Clear error reason value for future usage
                 current_error_reason = (error_reason_t){0};
                 resetLEDBlinkPattern();
-                if(full_discharge_flag){
+                // Resume charger detection when connected; otherwise sleep after full discharge.
+                if(full_discharge_flag && detect != CHARGER){
                     full_discharge_flag = false;
                     state = SLEEP;
                 } else {

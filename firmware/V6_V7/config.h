@@ -50,9 +50,9 @@ const uint8_t PACK_CHARGE_MAX_NUM_OF_CHARGE_WAIT_REPEATS = 20; //Limit the Numbe
 
 
 
-#define FIRMWARE_VERSION 3.8
+#define FIRMWARE_VERSION 3.9
 #define EEPROM_FIRMWARE_VERSION_MAJOR_ASCII 0x33  // ASCII '3'. Keep this synchronized with FIRMWARE_VERSION.
-#define EEPROM_FIRMWARE_VERSION_MINOR_ASCII 0x38  // ASCII '8'. Keep this synchronized with FIRMWARE_VERSION.
+#define EEPROM_FIRMWARE_VERSION_MINOR_ASCII 0x39  // ASCII '9'. Keep this synchronized with FIRMWARE_VERSION.
 
 //Uncomment these lines while in debug mode to disable certain temperature checks for testing.
 //#ifdef __DEBUG  //Make sure these only work in debug mode
